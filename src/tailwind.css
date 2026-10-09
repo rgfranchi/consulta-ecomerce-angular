@@ -1,0 +1,33 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@import 'tailwindcss';
+
+@theme {
+  /*Cores da marca*/
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+
+  --color-secondary: #059669;
+  --color-secondary-dark: #047857;
+
+  --color-accent: #f59e0b;
+  --color-accent-dark: #d97706;
+
+  --color-success: #059669;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+  /* ===== Tipografia ===== */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* ===== Raios de borda ===== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  /* ===== Sombras ===== */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}

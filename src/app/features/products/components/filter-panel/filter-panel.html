@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-4 p-4 mb-4 rounded-lg border border-neutral-200 bg-neutral-50">
+  @for (filter of filters; track filter.key) {
+    @if (visibility.get(filter.key)!()) {
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-semibold text-neutral-700 uppercase tracking-wide">
+          {{ filter.label }}
+        </label>
+
+        <div class="flex flex-wrap gap-2">
+          @for (option of options.get(filter.key)!(); track option.id) {
+            <app-filter-option-button
+              [level]="filter.key"
+              [option]="option"
+              [selected]="selection.get(filter.key)!() === option.id"
+              (selectedChange)="onOptionSelected(filter.key, $event)"
+            />
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,17 @@
+<div class="price-list">
+  <h4 class="price-list-title">Preços encontrados</h4>
+
+  @for (price of prices(); track price.id) {
+    <div class="price-row">
+      <span class="price-store">{{ price.store }}</span>
+      <span class="price-value">
+        {{ price.value | currency:price.currency:'symbol':'1.2-2' }}
+      </span>
+      <small class="price-date">
+        {{ price.collectedAt | date:'dd/MM/yyyy' }}
+      </small>
+    </div>
+  } @empty {
+    <p class="price-empty">Nenhum preço disponível.</p>
+  }
+</div>

@@ -1,0 +1,44 @@
+<app-filter-panel />
+
+@if (isLoading()) {
+  <p class="state-message">Carregando ofertas...</p>
+} @else if (error()) {
+  <p class="state-message state-error">Erro ao carregar ofertas. Tente novamente mais tarde.</p>
+} @else {
+  <ul class="offer-list">
+    @for (offer of offers(); track offer.id) {
+      <li class="offer-item" [class.expanded]="expandedId() === offer.id">
+        <button
+          type="button"
+          class="offer-header"
+          (click)="toggle(offer.id)"
+          [attr.aria-expanded]="expandedId() === offer.id"
+        >
+          @if (offer.imageUrl) {
+            <img class="offer-image" [src]="offer.imageUrl" [alt]="offer.name" loading="lazy" />
+          }
+
+          <div class="offer-info">
+            <h3 class="offer-title">{{ offer.name }}</h3>
+            <p class="offer-subtitle">{{ offer.platform }} · {{ offer.sellerName }}</p>
+            @if (offer.dimensionValue && offer.dimensionUnit) {
+              <small class="offer-dimension">
+                {{ offer.dimensionValue }} {{ offer.dimensionUnit }}
+              </small>
+            }
+          </div>
+
+          <span class="offer-price">
+            {{ offer.price | currency: 'BRL' : 'symbol' : '1.2-2' }}
+          </span>
+        </button>
+
+        @if (expandedId() === offer.id) {
+          <app-price-list [productId]="offer.id" />
+        }
+      </li>
+    } @empty {
+      <li class="state-message">Nenhuma oferta encontrada.</li>
+    }
+  </ul>
+}

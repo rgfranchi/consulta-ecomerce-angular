@@ -1,0 +1,31 @@
+<button
+  type="button"
+  [class]="buttonClasses()"
+  [disabled]="!option().enabled"
+  [attr.aria-pressed]="selected()"
+  [attr.aria-label]="option().label | humanize"
+  (click)="onClick()"
+>
+  @switch (definition().type) {
+    @case ('image') {
+      <img
+        class="w-6 h-6 object-contain shrink-0"
+        [src]="imagePath()"
+        [alt]="option().label | humanize"
+        loading="lazy"
+      />
+    }
+    @case ('icon') {
+      <tabler-icon class="shrink-0" [icon]="iconComponent()" [size]="24" />
+    }
+    @case ('text') {
+      <!-- sem mídia, só texto -->
+    }
+  }
+
+  @if (showLabel()) {
+    <span class="whitespace-nowrap">
+      {{ option().label | humanize }}
+    </span>
+  }
+</button>
