@@ -1,0 +1,36 @@
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <header class="mb-6">
+    <h1 class="text-2xl md:text-3xl font-bold text-neutral-900">Buscar ração</h1>
+    <p class="text-sm md:text-base text-neutral-500 mt-1">
+      Encontre o melhor preço entre as principais lojas do mercado.
+    </p>
+  </header>
+
+  <app-filter-panel />
+
+  <div class="flex items-center justify-between gap-4 mt-6 mb-4">
+    <p class="text-sm text-neutral-500">
+      @if (isLoading()) {
+        Carregando...
+      } @else if (total() === 0) {
+        Nenhuma oferta encontrada
+      } @else if (total() === 1) {
+        1 oferta encontrada
+      } @else {
+        {{ total() }} ofertas encontradas
+      }
+    </p>
+
+    @if (hasFilters()) {
+      <button
+        type="button"
+        class="text-sm font-medium text-primary hover:text-primary-dark underline-offset-2 hover:underline transition-colors"
+        (click)="clearFilters()"
+      >
+        Limpar filtros
+      </button>
+    }
+  </div>
+
+  <app-product-offer-list />
+</div>

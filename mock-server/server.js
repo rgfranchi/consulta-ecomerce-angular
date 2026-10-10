@@ -25,6 +25,21 @@ const PORT = process.env.PORT || 3002;
 const WATCH = process.env.WATCH === 'true';
 const DATA_DIR = path.resolve(__dirname, process.env.DATA_DIR || './data');
 
+const RESPONSE_DELAY_MS = Number(process.env.RESPONSE_DELAY_MS) || 0;
+const SLOW_ENDPOINTS = (process.env.SLOW_ENDPOINTS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+async function maybeDelay(pathname) {
+  if (RESPONSE_DELAY_MS === 0) return;
+  const matches = SLOW_ENDPOINTS.some((p) => pathname.includes(p));
+  if (matches) {
+    console.log(`[DELAY] ${pathname} — ${RESPONSE_DELAY_MS}ms`);
+    await new Promise((resolve) => setTimeout(resolve, RESPONSE_DELAY_MS));
+  }
+}
+
 app.use(cors());
 
 // ============================================================================
@@ -115,12 +130,15 @@ function shouldPaginate(resource) {
 // ============================================================================
 // Middleware único
 // ============================================================================
-app.use((req, res) => {
+app.use(async (req, res) => {
   const start = Date.now();
   const fullUrl = req.protocol + '://' + req.get('host') + req.originalUrl;
   const urlObj = new URL(fullUrl);
   const pathname = urlObj.pathname;
   const params = urlObj.searchParams;
+
+  // Aplica delay
+  await maybeDelay(pathname);
 
   // Só GET
   if (req.method !== 'GET') {

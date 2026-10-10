@@ -1,11 +1,24 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, signal, Signal } from '@angular/core';
 import { FilterApi } from '@features/products/services/filter-api';
 import { FilterState } from '@features/products/services/filter-state';
 import { FilterConfigService } from '@features/products/services/filter-config';
 import { FilterKey } from '@features/products/models/filter-key';
 import { FilterOption } from '@features/products/models/filter-option';
 import { FilterOptionButton } from '@features/products/components/filter-option-button/filter-option-button';
+import { firstValueFrom, Subscription } from 'rxjs';
 
+/**
+ * Painel de filtros em cascata.
+ *
+ * Estado local:
+ *  - `options` — Map<nível, opções> carregadas.
+ *  - `loading` — níveis em carregamento.
+ *
+ * Cascata imperativa:
+ *  - Ao selecionar um valor em um nível, o próximo nível é buscado.
+ *  - Se o próximo nível retornar vazio, o próximo DEPOIS dele é buscado (recursão).
+ *  - Um nível só é renderizado se tem opções (length > 0).
+ */
 @Component({
   selector: 'app-filter-panel',
   imports: [FilterOptionButton],
@@ -18,46 +31,153 @@ export class FilterPanel {
 
   readonly filters = this.config.filters;
 
-  readonly visibility = new Map<FilterKey, Signal<boolean>>();
-  readonly resources = new Map<FilterKey, ReturnType<FilterApi['levelResource']>>();
-  readonly options = new Map<FilterKey, Signal<FilterOption[]>>();
-  readonly selection = new Map<FilterKey, Signal<string | null>>();
+  /** Opções carregadas por nível. */
+  readonly options = signal<Map<FilterKey, FilterOption[]>>(new Map());
 
-  constructor() {
-    this.filters.forEach((filter, index) => {
-      const key = filter.key;
-      const prevKey = index > 0 ? this.filters[index - 1].key : null;
+  /** Níveis em carregamento no momento. */
+  readonly loading = signal<Set<FilterKey>>(new Set());
 
-      this.visibility.set(
-        key,
-        computed(() => {
-          if (prevKey === null) return true;
-          const prevValue = this.filterState.selectSignal(prevKey)();
-          return prevValue !== null && prevValue !== 'todas';
-        }),
-      );
+  /** Chaves na ordem (para achar o "próximo"). */
+  private readonly keys = computed(() => this.filters.map((f) => f.key));
 
-      this.resources.set(
-        key,
-        this.filterApi.levelResource(key, () => {
-          const visible = this.visibility.get(key)!();
-          if (!visible) return undefined;
-          return this.filterState.queryUntil.get(key)!();
-        }),
-      );
+  readonly isAnyLoading = computed(() => this.loading().size > 0);
 
-      this.options.set(
-        key,
-        computed(() => this.resources.get(key)!.value() ?? []),
-      );
+  private pendingRequest?: Subscription;
 
-      this.selection.set(key, this.filterState.selectSignal(key));
+  // ============================================================
+  // Ciclo de vida
+  // ============================================================
+
+  ngOnInit(): void {
+    // Carrega o primeiro nível (brand)
+    void this.loadLevel('brand', '');
+  }
+
+  /**
+   * Carrega um nível. Se retornar vazio, pula para o próximo.
+   *
+   * @param key    Nível a carregar.
+   * @param query  Query string aplicada até este nível (exclusive).
+   */
+  private async loadLevel(key: FilterKey, query: string): Promise<void> {
+    // Cancela requisição anterior, se houver
+    this.pendingRequest?.unsubscribe();
+
+    this.setLoading(key, true);
+
+    return new Promise((resolve) => {
+      this.pendingRequest = this.filterApi.getOptions(key, query).subscribe({
+        next: (options) => {
+          this.setOptions(key, options);
+
+          if (options.length === 0) {
+            const next = this.nextKey(key);
+            if (next) {
+              void this.loadLevel(next, query);
+            }
+          }
+        },
+        error: (err) => {
+          console.error(`[FilterPanel] erro ao carregar ${key}:`, err);
+          this.setOptions(key, []);
+        },
+        complete: () => {
+          this.setLoading(key, false);
+          resolve();
+        },
+      });
     });
   }
 
+  /**
+   * Quando o usuário seleciona um valor, recarrega a cascata a partir do
+   * PRÓXIMO nível. Os níveis seguintes são limpos pelo FilterState.
+   */
   onOptionSelected(key: FilterKey, option: FilterOption): void {
     const current = this.filterState.selectSignal(key)();
     const nextValue = current === option.id ? null : option.id;
+
+    // Atualiza o estado (limpa os níveis posteriores)
     this.filterState.select(key, nextValue);
+
+    // Limpa as opções dos níveis posteriores
+    this.clearOptionsFrom(key);
+
+    // Se desmarcou, não carrega nada
+    if (nextValue === null) return;
+
+    // Carrega o próximo nível
+    const next = this.nextKey(key);
+    if (!next) return;
+
+    const query = this.filterState.queryUntil.get(next)!();
+    void this.loadLevel(next, query);
+  }
+
+  // ============================================================
+  // Helpers
+  // ============================================================
+
+  /** Retorna o próximo nível na ordem, ou null. */
+  private nextKey(key: FilterKey): FilterKey | null {
+    const keys = this.keys();
+    const index = keys.indexOf(key);
+    if (index < 0 || index >= keys.length - 1) return null;
+    return keys[index + 1];
+  }
+
+  /** Salva as opções de um nível. */
+  private setOptions(key: FilterKey, options: FilterOption[]): void {
+    this.options.update((map) => {
+      const next = new Map(map);
+      next.set(key, options);
+      return next;
+    });
+  }
+
+  /** Limpa as opções de todos os níveis POSTERIORES a `key`. */
+  private clearOptionsFrom(key: FilterKey): void {
+    const keys = this.keys();
+    const index = keys.indexOf(key);
+    if (index < 0) return;
+
+    this.options.update((map) => {
+      const next = new Map(map);
+      for (let i = index + 1; i < keys.length; i++) {
+        next.delete(keys[i]);
+      }
+      return next;
+    });
+  }
+
+  /** Marca/desmarca um nível como carregando. */
+  private setLoading(key: FilterKey, value: boolean): void {
+    console.log('[FilterPanel] setLoading', key, value);
+    this.loading.update((set) => {
+      const next = new Set(set);
+      if (value) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }
+
+  /** Se um nível deve ser renderizado. */
+  isVisible(key: FilterKey): boolean {
+    return (this.options().get(key)?.length ?? 0) > 0;
+  }
+
+  /** Opções de um nível, ou array vazio. */
+  optionsOf(key: FilterKey): FilterOption[] {
+    return this.options().get(key) ?? [];
+  }
+
+  /** Se um nível está carregando. */
+  isLoading(key: FilterKey): boolean {
+    return this.loading().has(key);
+  }
+
+  /** Seleção atual de um nível. */
+  selectionOf(key: FilterKey): string | null {
+    return this.filterState.selectSignal(key)();
   }
 }

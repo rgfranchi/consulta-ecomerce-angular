@@ -1,8 +1,10 @@
 import { Injectable, inject } from '@angular/core';
-import { httpResource } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { Api } from '@core/services/api';
 import { FilterKey } from '@features/products/models/filter-key';
 import { FilterOption } from '@features/products/models/filter-option';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs';
 
 /**
  * Acesso à API de filtros em cascata.
@@ -15,32 +17,25 @@ export class FilterApi {
   private readonly basePath = '/api/v0/filter_product';
 
   /**
-   * Retorna um httpResource reativo para o nível informado.
-   * O parâmetro `queryProvider` é uma função que devolve a query string
-   * atual (ex: "brand=premier&category=racao-seca") — quando ela muda,
-   * o resource refaz a requisição automaticamente.
+   * Busca as opções de um nível.
+   *
+   * @param key    Nível (brand, category, phase, ...)
+   * @param query  Query string com os filtros já aplicados (ex: "brand=premier")
    */
-  levelResource(level: FilterKey, queryProvider: () => string | undefined) {
-    return httpResource<FilterOption[]>(
-      () => {
-        const query = queryProvider();
-        if (query === undefined) return undefined; // ← idle: nenhuma request é feita
-        const params = new URLSearchParams(query);
-        params.set('field', level);
-        return `${this.api.url(`${this.basePath}`)}?${params.toString()}`;
-      },
-      {
-        parse: (raw: unknown) => {
-          console.log('raw', raw);
+  getOptions(key: FilterKey, query: string): Observable<FilterOption[]> {
+    const params = new URLSearchParams(query);
+    params.set('field', key);
 
-          const rows = raw as Record<string, string>[];
-          return rows.map((row) => ({
-            id: row[level],
-            label: row[level],
-            enabled: true,
-          }));
-        },
-      },
+    const path = `${this.basePath}?${params.toString()}`;
+
+    return this.api.get<Record<string, string>[]>(path).pipe(
+      map((rows) =>
+        rows.map((row, index) => ({
+          id: row[key],
+          label: row[key],
+          enabled: index !== 0,
+        })),
+      ),
     );
   }
 }

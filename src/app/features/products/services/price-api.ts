@@ -26,6 +26,7 @@ export class PriceApi {
       valor: Number((base + index * 7.5 + (seed % 3) * 2).toFixed(2)),
       moeda: 'BRL',
       data_coleta: Math.floor(Date.now() / 1000),
+      link: `https://www.${store.toLowerCase().replace(/\s/g, '')}.com.br/produto/${productId}`,
     }));
 
     return dtos.map(toPrice);

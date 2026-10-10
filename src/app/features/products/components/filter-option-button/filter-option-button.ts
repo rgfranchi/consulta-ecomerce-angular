@@ -17,6 +17,7 @@ export class FilterOptionButton {
       'px-3 py-2 rounded-lg',
       'border text-sm',
       'cursor-pointer transition-colors',
+      'disabled:opacity-50 disabled:cursor-not-allowed',
     ].join(' ');
 
     if (this.selected()) {
@@ -39,8 +40,10 @@ export class FilterOptionButton {
   readonly imagePath = computed(() => this.config.getImage(this.option().id));
   readonly iconComponent = computed(() => this.config.getIcon(this.option().id));
 
+  readonly disabled = input<boolean>(false);
+
   onClick(): void {
-    if (!this.option().enabled) return;
+    if (!this.option().enabled || !this.option().enabled) return;
     this.selectedChange.emit(this.option());
   }
 }

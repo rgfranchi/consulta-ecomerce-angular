@@ -9,4 +9,5 @@ export interface PriceDto {
   valor: number;
   moeda: string;
   data_coleta: number; // unix seconds
+  link: string;
 }

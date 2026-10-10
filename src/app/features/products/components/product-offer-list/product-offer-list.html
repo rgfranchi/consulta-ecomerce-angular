@@ -1,34 +1,63 @@
-<app-filter-panel />
-
 @if (isLoading()) {
-  <p class="state-message">Carregando ofertas...</p>
+  <div class="flex flex-col gap-3">
+    @for (i of [1, 2, 3, 4, 5]; track i) {
+      <div
+        class="flex items-center gap-4 p-4 bg-white rounded-lg border border-neutral-200 animate-pulse"
+      >
+        <div class="w-16 h-16 bg-neutral-200 rounded-md shrink-0"></div>
+        <div class="flex-1 space-y-2">
+          <div class="h-4 bg-neutral-200 rounded w-3/4"></div>
+          <div class="h-3 bg-neutral-200 rounded w-1/2"></div>
+        </div>
+        <div class="h-5 bg-neutral-200 rounded w-20"></div>
+      </div>
+    }
+  </div>
 } @else if (error()) {
-  <p class="state-message state-error">Erro ao carregar ofertas. Tente novamente mais tarde.</p>
+  <p class="py-8 text-center text-red-600 italic">
+    Erro ao carregar ofertas. Tente novamente mais tarde.
+  </p>
 } @else {
-  <ul class="offer-list">
+  <div class="flex flex-col gap-3">
     @for (offer of offers(); track offer.id) {
-      <li class="offer-item" [class.expanded]="expandedId() === offer.id">
+      <div
+        class="bg-white rounded-lg border transition-all overflow-hidden"
+        [class.border-neutral-200]="expandedId() !== offer.id"
+        [class.border-primary]="expandedId() === offer.id"
+        [class.shadow-sm]="expandedId() !== offer.id"
+        [class.shadow-md]="expandedId() === offer.id"
+      >
         <button
           type="button"
-          class="offer-header"
+          class="grid grid-cols-[auto_1fr_auto] gap-4 items-center w-full p-4 text-left cursor-pointer transition-colors hover:bg-neutral-50"
           (click)="toggle(offer.id)"
           [attr.aria-expanded]="expandedId() === offer.id"
         >
           @if (offer.imageUrl) {
-            <img class="offer-image" [src]="offer.imageUrl" [alt]="offer.name" loading="lazy" />
+            <img
+              class="w-16 h-16 object-cover rounded-md shrink-0"
+              [src]="offer.imageUrl"
+              [alt]="offer.name"
+              loading="lazy"
+              appImgFallback
+            />
+          } @else {
+            <div class="w-16 h-16 bg-neutral-100 rounded-md shrink-0"></div>
           }
 
-          <div class="offer-info">
-            <h3 class="offer-title">{{ offer.name }}</h3>
-            <p class="offer-subtitle">{{ offer.platform }} · {{ offer.sellerName }}</p>
+          <div class="min-w-0">
+            <h3 class="text-base font-semibold text-neutral-900 truncate">{{ offer.name }}</h3>
+            <p class="text-sm text-neutral-500 mt-0.5">
+              {{ offer.platform }} · {{ offer.sellerName }}
+            </p>
             @if (offer.dimensionValue && offer.dimensionUnit) {
-              <small class="offer-dimension">
+              <small class="text-xs text-neutral-400">
                 {{ offer.dimensionValue }} {{ offer.dimensionUnit }}
               </small>
             }
           </div>
 
-          <span class="offer-price">
+          <span class="text-lg font-bold text-primary whitespace-nowrap">
             {{ offer.price | currency: 'BRL' : 'symbol' : '1.2-2' }}
           </span>
         </button>
@@ -36,9 +65,9 @@
         @if (expandedId() === offer.id) {
           <app-price-list [productId]="offer.id" />
         }
-      </li>
+      </div>
     } @empty {
       <li class="state-message">Nenhuma oferta encontrada.</li>
     }
-  </ul>
+  </div>
 }

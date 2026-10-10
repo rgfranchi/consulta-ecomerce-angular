@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#f3f4f6"/>
+  <g fill="#9ca3af">
+    <!-- Orelha esquerda -->
+    <ellipse cx="18" cy="26" rx="6" ry="10" transform="rotate(-15 18 26)"/>
+    <!-- Orelha direita -->
+    <ellipse cx="46" cy="26" rx="6" ry="10" transform="rotate(15 46 26)"/>
+    <!-- Cabeça -->
+    <circle cx="32" cy="34" r="14"/>
+  </g>
+  <!-- Focinho -->
+  <ellipse cx="32" cy="40" rx="6" ry="4" fill="#e5e7eb"/>
+  <!-- Olhos -->
+  <circle cx="26" cy="32" r="1.8" fill="#374151"/>
+  <circle cx="38" cy="32" r="1.8" fill="#374151"/>
+  <!-- Nariz -->
+  <ellipse cx="32" cy="38" rx="2" ry="1.5" fill="#374151"/>
+  <!-- Boca -->
+  <path d="M 32 40 Q 30 43 28 42" stroke="#374151" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <path d="M 32 40 Q 34 43 36 42" stroke="#374151" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg>

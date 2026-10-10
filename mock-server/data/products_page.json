@@ -11,7 +11,7 @@
     "seller_name": "Arruda PetShop",
     "link": "https://s.shopee.com.br/8V9Lrz1z1D",
     "price": "98.90",
-    "image_url": "https://cf.shopee.com.br/file/exemplo-01",
+    "image_url": "assets/images/brands/premier.svg",
     "created_at": "2026-10-01T01:01:10.962Z",
     "updated_at": "2026-10-01T01:01:10.962Z"
   },
@@ -27,7 +27,7 @@
     "seller_name": "PetLove",
     "link": "https://mercadolivre.com.br/exemplo",
     "price": "289.90",
-    "image_url": "https://cf.shopee.com.br/file/exemplo-02",
+    "image_url": "assets/images/brands/premier.svg",
     "created_at": "2026-10-01T01:01:10.962Z",
     "updated_at": "2026-10-01T01:01:10.962Z"
   },
@@ -43,7 +43,7 @@
     "seller_name": "Arruda PetShop",
     "link": "https://s.shopee.com.br/8V9Lrz1z1D",
     "price": "145.99",
-    "image_url": "https://cf.shopee.com.br/file/br-11134207-7r98o-ma8nlyn466bd25",
+    "image_url": "assets/images/brands/royal-canin.svg",
     "created_at": "2026-10-01T01:01:10.962Z",
     "updated_at": "2026-10-01T01:01:10.962Z"
   },
@@ -59,13 +59,13 @@
     "seller_name": "PetLove",
     "link": "https://petlove.com.br/exemplo",
     "price": "389.90",
-    "image_url": "https://cf.shopee.com.br/file/exemplo-03",
+    "image_url": "assets/images/brands/royal-canin.svg",
     "created_at": "2026-10-01T01:01:10.962Z",
     "updated_at": "2026-10-01T01:01:10.962Z"
   },
   {
-    "id": "5d884gbb-c78c-6gbb-d08c-36bfab165c9b",
-    "name": "RAÇÃO GOLDEN ADULTOS MÉDIOS 15KG",
+    "id": "5d884abb-c78c-6abb-d08c-36bfab165c9b",
+    "name": "RAÇÃO GOLDEN ADULTOS GRANDES 15KG",
     "brand": "golden",
     "category": "racao-seca",
     "phase": "adulto",
@@ -75,12 +75,12 @@
     "seller_name": "Cobasi",
     "link": "https://cobasi.com.br/exemplo",
     "price": "249.90",
-    "image_url": "https://cf.shopee.com.br/file/exemplo-04",
-    "created_at": "2026-10-01T01:01:10.962Z",
-    "updated_at": "2026-10-01T01:01:10.962Z"
+    "image_url": "assets/images/brands/golden.svg",
+    "created_at": "2026-10-02T10:15:00.000Z",
+    "updated_at": "2026-10-02T10:15:00.000Z"
   },
   {
-    "id": "6e995hcc-d89d-7hcc-e19d-47cgbb276dac",
+    "id": "6e995acc-d89d-7acc-e19d-47cabb276dac",
     "name": "PETISCO PREMIER CÃES ADULTOS 0.5KG",
     "brand": "premier",
     "category": "petiscos",
@@ -91,8 +91,56 @@
     "seller_name": "Petz",
     "link": "https://petz.com.br/exemplo",
     "price": "34.90",
-    "image_url": "https://cf.shopee.com.br/file/exemplo-05",
-    "created_at": "2026-10-01T01:01:10.962Z",
-    "updated_at": "2026-10-01T01:01:10.962Z"
+    "image_url": "assets/images/brands/premier.svg",
+    "created_at": "2026-10-02T14:30:00.000Z",
+    "updated_at": "2026-10-02T14:30:00.000Z"
+  },
+  {
+    "id": "7faa6bdd-e9ae-8bdd-f2ae-58dcc387eaed",
+    "name": "RAÇÃO WHISKAS ADULTOS 1KG",
+    "brand": "whiskas",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "1kg",
+    "platform": "shopee",
+    "seller_name": "PetShop Central",
+    "link": "https://s.shopee.com.br/exemplo-whiskas",
+    "price": "42.90",
+    "image_url": "assets/images/brands/whiskas.svg",
+    "created_at": "2026-10-03T09:20:00.000Z",
+    "updated_at": "2026-10-03T09:20:00.000Z"
+  },
+  {
+    "id": "8abb7cee-fabf-9cee-a3bf-69edd498fbee",
+    "name": "RAÇÃO ROYAL CANIN SÊNIOR MÉDIOS 10KG",
+    "brand": "royal-canin",
+    "category": "racao-seca",
+    "phase": "senior",
+    "granularity": "medios",
+    "weight": "10kg",
+    "platform": "petz",
+    "seller_name": "Petz",
+    "link": "https://petz.com.br/exemplo-senior",
+    "price": "412.90",
+    "image_url": "assets/images/brands/royal-canin.svg",
+    "created_at": "2026-10-03T11:45:00.000Z",
+    "updated_at": "2026-10-03T11:45:00.000Z"
+  },
+  {
+    "id": "9bcc8dff-abcf-0dff-b4cf-7afee5090cff",
+    "name": "RAÇÃO ÚMIDA PREMIER ADULTOS 1KG",
+    "brand": "premier",
+    "category": "racao-umida",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "1kg",
+    "platform": "cobasi",
+    "seller_name": "Cobasi",
+    "link": "https://cobasi.com.br/exemplo-umida",
+    "price": "28.90",
+    "image_url": "assets/images/brands/premier.svg",
+    "created_at": "2026-10-04T08:00:00.000Z",
+    "updated_at": "2026-10-04T08:00:00.000Z"
   }
 ]

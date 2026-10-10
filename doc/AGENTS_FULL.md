@@ -565,3 +565,13 @@ Os dois lugares precisam ficar em sincronia. Não há verificação automática.
   "icons": { "default": "...", "<valor>": "<nome-tabler>" },
   "images": { "default": "...", "<valor>": "<url-relativa>" }
 }
+
+
+## [ESTRUTURA — PAGES VS COMPONENTS]
+
+- **`pages/`** — componentes que são **rotas**. Orquestram outros componentes.
+  Uma página = uma rota registrada em `<feature>.routes.ts`.
+- **`components/`** — peças reutilizáveis ou pedaços de página.
+- **Uma página NUNCA é usada** como componente dentro de outra página.
+- **Um componente PODE ser usado** em várias páginas.
+- **Adicionar uma nova rota** = criar uma nova página em `pages/`.

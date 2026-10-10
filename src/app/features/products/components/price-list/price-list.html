@@ -1,17 +1,45 @@
-<div class="price-list">
-  <h4 class="price-list-title">Preços encontrados</h4>
+<div class="px-4 pt-3 pb-4 bg-neutral-50 border-t border-neutral-200">
+  <h4 class="m-0 mb-3 text-xs font-semibold text-neutral-700 uppercase tracking-wide">
+    Preços encontrados
+  </h4>
 
-  @for (price of prices(); track price.id) {
-    <div class="price-row">
-      <span class="price-store">{{ price.store }}</span>
-      <span class="price-value">
-        {{ price.value | currency:price.currency:'symbol':'1.2-2' }}
+  @for (price of prices(); track price.id; let isFirst = $first) {
+    <a
+      [href]="price.link"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-3 py-3 px-3 -mx-3 rounded-md border-b border-dashed border-neutral-200 last:border-b-0 transition-colors hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary/40"
+      [attr.aria-label]="'Visitar ' + price.store"
+    >
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <span class="text-sm font-medium text-neutral-900 truncate">
+          {{ price.store }}
+        </span>
+
+        @if (isFirst) {
+          <span
+            class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full shrink-0"
+          >
+            Menor preço
+          </span>
+        }
+
+        <small class="text-xs text-neutral-400 whitespace-nowrap shrink-0">
+          · {{ price.collectedAt | date: 'dd/MM/yyyy' }}
+        </small>
+      </div>
+
+      <span
+        class="text-base font-semibold whitespace-nowrap"
+        [class.text-emerald-600]="isFirst"
+        [class.text-neutral-700]="!isFirst"
+      >
+        {{ price.value | currency: price.currency : 'symbol' : '1.2-2' }}
       </span>
-      <small class="price-date">
-        {{ price.collectedAt | date:'dd/MM/yyyy' }}
-      </small>
-    </div>
+
+      <tabler-icon class="shrink-0 text-neutral-400" [icon]="iconExternalLink" [size]="20" />
+    </a>
   } @empty {
-    <p class="price-empty">Nenhum preço disponível.</p>
+    <p class="text-sm text-neutral-500 italic">Nenhum preço disponível.</p>
   }
 </div>

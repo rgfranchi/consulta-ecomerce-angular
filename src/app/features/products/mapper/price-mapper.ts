@@ -12,5 +12,6 @@ export function toPrice(dto: PriceDto): Price {
     value: dto.valor,
     currency: dto.moeda,
     collectedAt: new Date(dto.data_coleta * 1000),
+    link: dto.link,
   };
 }

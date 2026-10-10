@@ -9,4 +9,5 @@ export interface Price {
   value: number;
   currency: string;
   collectedAt: Date;
+  link: string;
 }

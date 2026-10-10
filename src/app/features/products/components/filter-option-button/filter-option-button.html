@@ -1,7 +1,8 @@
 <button
   type="button"
   [class]="buttonClasses()"
-  [disabled]="!option().enabled"
+  [disabled]="disabled() || !option().enabled"
+  [attr.data-test-disabled]="disabled()"
   [attr.aria-pressed]="selected()"
   [attr.aria-label]="option().label | humanize"
   (click)="onClick()"

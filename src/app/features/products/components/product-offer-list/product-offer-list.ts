@@ -2,14 +2,14 @@ import { Component, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ProductOfferApi } from '@features/products/services/product-offer-api';
 import { PriceList } from '../price-list/price-list';
-import { FilterPanel } from '../filter-panel/filter-panel';
+import { ImgFallbackDirective } from '@shared/directives/img-fallback.directive';
 
 @Component({
-  imports: [CurrencyPipe, PriceList, FilterPanel],
+  selector: 'app-product-offer-list',
+  imports: [CurrencyPipe, PriceList, ImgFallbackDirective],
   templateUrl: './product-offer-list.html',
-  styleUrl: './product-offer-list.css',
 })
-export class ProductList {
+export class ProductOfferList {
   private readonly productOfferApi = inject(ProductOfferApi);
 
   readonly offers = this.productOfferApi.items;

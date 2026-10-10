@@ -4,8 +4,8 @@ export const PRODUCTS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('@features/products/components/product-offer-list/product-offer-list').then(
-        (m) => m.ProductList,
+      import('@features/products/pages/product-search-page/product-search-page').then(
+        (m) => m.ProductSearchPage,
       ),
   },
 ];
