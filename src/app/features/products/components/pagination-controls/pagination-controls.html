@@ -1,0 +1,21 @@
+<div class="flex items-center justify-between gap-4 py-4">
+  <p class="text-sm text-neutral-500">
+    Página <strong>{{ page() + 1 }}</strong> de
+    <strong>{{ totalPages() }}</strong>
+    · {{ total() }} {{ total() === 1 ? 'item' : 'itens' }}
+  </p>
+
+  <div class="flex items-center gap-1">
+    @for (btn of buttons(); track btn.label) {
+      <button
+        type="button"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-neutral-300 bg-white text-neutral-700 transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed"
+        [disabled]="btn.disabled()"
+        (click)="goTo(btn.target())"
+        [attr.aria-label]="btn.label"
+      >
+        <tabler-icon [icon]="btn.icon" [size]="16" />
+      </button>
+    }
+  </div>
+</div>

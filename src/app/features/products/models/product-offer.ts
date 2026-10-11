@@ -12,6 +12,9 @@ export interface ProductOffer {
   name: string;
   link: string;
   price: number;
+  pricePerUnit: number;
+  packageSize: number;
+  packageUnit: string;
   imageUrl: string | null;
   wordSearch: string | null;
   dimensionValue: number | null;

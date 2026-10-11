@@ -153,3 +153,10 @@ Cores, fontes e espaçamentos customizados ficarão no arquivo de tema do Tailwi
 **Última atualização:** 2026-10-03
 **Status:** Rascunho — aguardando definições da publicitária
 **Escopo:** PetPrice (placeholder)
+
+## [SEO E COMPARTILHAMENTO — v1]
+
+- **Meta tags dinâmicas:** a implementar.
+- **OpenGraph (`og:title`, `og:image`, `og:description`):** a implementar.
+- **SSR:** fora de escopo na v1.
+- **Prioridade:** funcionalidade primeiro; SEO na v2.

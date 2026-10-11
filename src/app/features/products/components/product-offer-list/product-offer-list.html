@@ -20,52 +20,52 @@
 } @else {
   <div class="flex flex-col gap-3">
     @for (offer of offers(); track offer.id) {
-      <div
-        class="bg-white rounded-lg border transition-all overflow-hidden"
-        [class.border-neutral-200]="expandedId() !== offer.id"
-        [class.border-primary]="expandedId() === offer.id"
-        [class.shadow-sm]="expandedId() !== offer.id"
-        [class.shadow-md]="expandedId() === offer.id"
+      <a
+        [href]="offer.link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="grid grid-cols-[auto_1fr_auto] gap-4 items-center bg-white rounded-lg border border-neutral-200 p-4 transition-all hover:border-primary hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/40"
+        [attr.aria-label]="'Ver ' + offer.name + ' em ' + offer.sellerName"
       >
-        <button
-          type="button"
-          class="grid grid-cols-[auto_1fr_auto] gap-4 items-center w-full p-4 text-left cursor-pointer transition-colors hover:bg-neutral-50"
-          (click)="toggle(offer.id)"
-          [attr.aria-expanded]="expandedId() === offer.id"
-        >
-          @if (offer.imageUrl) {
-            <img
-              class="w-16 h-16 object-cover rounded-md shrink-0"
-              [src]="offer.imageUrl"
-              [alt]="offer.name"
-              loading="lazy"
-              appImgFallback
-            />
-          } @else {
-            <div class="w-16 h-16 bg-neutral-100 rounded-md shrink-0"></div>
-          }
-
-          <div class="min-w-0">
-            <h3 class="text-base font-semibold text-neutral-900 truncate">{{ offer.name }}</h3>
-            <p class="text-sm text-neutral-500 mt-0.5">
-              {{ offer.platform }} · {{ offer.sellerName }}
-            </p>
-            @if (offer.dimensionValue && offer.dimensionUnit) {
-              <small class="text-xs text-neutral-400">
-                {{ offer.dimensionValue }} {{ offer.dimensionUnit }}
-              </small>
-            }
-          </div>
-
-          <span class="text-lg font-bold text-primary whitespace-nowrap">
-            {{ offer.price | currency: 'BRL' : 'symbol' : '1.2-2' }}
-          </span>
-        </button>
-
-        @if (expandedId() === offer.id) {
-          <app-price-list [productId]="offer.id" />
+        @if (offer.imageUrl) {
+          <img
+            class="w-16 h-16 object-cover rounded-md shrink-0"
+            [src]="offer.imageUrl"
+            [alt]="offer.name"
+            loading="lazy"
+            appImgFallback
+          />
+        } @else {
+          <img
+            class="w-16 h-16 object-cover rounded-md shrink-0"
+            src="assets/images/default.svg"
+            alt="Sem imagem"
+          />
         }
-      </div>
+
+        <!-- Conteúdo -->
+        <div class="min-w-0">
+          <h3 class="text-base font-semibold text-neutral-900 truncate">
+            {{ offer.name }}
+          </h3>
+          <p class="text-sm text-neutral-500 mt-0.5">
+            {{ offer.platform }} · {{ offer.sellerName }}
+          </p>
+          <p class="text-xs text-neutral-400 mt-0.5">
+            {{ offer.packageSize | number: '1.0-2' }} {{ offer.packageUnit }}
+          </p>
+        </div>
+
+        <!-- Preços -->
+        <div class="flex flex-col items-end gap-0.5">
+          <span class="text-lg font-bold text-primary whitespace-nowrap">
+            {{ offer.pricePerUnit | currency: 'BRL' : 'symbol' : '1.2-2' }}/{{ offer.packageUnit }}
+          </span>
+          <span class="text-xs text-neutral-500 whitespace-nowrap">
+            Total: {{ offer.price | currency: 'BRL' : 'symbol' : '1.2-2' }}
+          </span>
+        </div>
+      </a>
     } @empty {
       <li class="state-message">Nenhuma oferta encontrada.</li>
     }

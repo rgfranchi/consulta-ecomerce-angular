@@ -575,3 +575,37 @@ Os dois lugares precisam ficar em sincronia. Não há verificação automática.
 - **Uma página NUNCA é usada** como componente dentro de outra página.
 - **Um componente PODE ser usado** em várias páginas.
 - **Adicionar uma nova rota** = criar uma nova página em `pages/`.
+
+
+## [COMPONENTES — QUANDO CRIAR .CSS]
+
+- **NÃO criar `.css`** quando o Tailwind resolve 100% do estilo.
+- **Criar `.css`** apenas quando houver:
+  - `@keyframes` (animações)
+  - Seletores complexos (`:has()`, `:nth-child()` avançado)
+  - Estilos que Tailwind não cobre
+
+## [RENDERIZAÇÃO — DECISÃO ATUAL E FUTURA]
+
+### Estado atual (v1)
+- **Modo:** SPA (Single Page Application).
+- **SSR:** NÃO usar.
+- **Hidratação:** NÃO usar (`provideClientHydration` removido).
+- **Motivo:** manter baixa complexidade e baixo custo na primeira versão.
+
+### Por que o `ngSkipHydration` não é usado
+- Ele só faz sentido em modo SSR/hidratação.
+- Sem SSR, é ignorado.
+- Não adiciona valor.
+
+### Roadmap (v2)
+- **Meta tags dinâmicas** (`Title`, `Meta`, OpenGraph) — ganho de SEO parcial.
+- **Prerender de rotas estáticas** (`/`, `/about`) — opcional.
+- **SSR completo** — apenas quando SEO + compartilhamento social forem prioridade
+  estratégica e houver orçamento para servidor Node.
+
+### Pré-requisitos para SSR (futuro)
+- Código SSR-safe: sem `window`, `localStorage`, `document` no nível de módulo.
+- Servidor Node (ou serverless).
+- `provideClientHydration()` reativado.
+- Validação completa de todos os componentes.

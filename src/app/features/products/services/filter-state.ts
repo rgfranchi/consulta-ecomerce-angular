@@ -12,6 +12,18 @@ export class FilterState {
   private readonly writableSignals = new Map<FilterKey, WritableSignal<string | null>>();
   readonly signals = new Map<FilterKey, Signal<string | null>>();
   readonly queryUntil = new Map<FilterKey, Signal<string>>();
+
+  private readonly _resetCounter = signal(0);
+  readonly resetCounter = this._resetCounter.asReadonly();
+
+  // ─── Paginação ───────────────────────────────────────────
+  private readonly _page = signal(0);
+  private readonly _size = signal(12);
+
+  readonly page = this._page.asReadonly();
+  readonly size = this._size.asReadonly();
+  // ─────────────────────────────────────────────────────────
+
   readonly queryString: Signal<string>;
 
   constructor() {
@@ -35,8 +47,12 @@ export class FilterState {
       accumulated.push(key);
     }
 
-    // 4. queryString (todos os níveis)
-    this.queryString = computed(() => this.buildQuery([...this.keys]));
+    // 4. queryString (todos os níveis + paginação)
+    this.queryString = computed(() => {
+      const filters = this.buildQuery([...this.keys]);
+      const pagination = `page=${this._page()}&size=${this._size()}`;
+      return filters ? `${filters}&${pagination}` : pagination;
+    });
   }
 
   selectSignal(key: FilterKey): Signal<string | null> {
@@ -54,13 +70,37 @@ export class FilterState {
     for (let i = index + 1; i < this.keys.length; i++) {
       this.writableSignals.get(this.keys[i])!.set(null);
     }
+    this._page.set(0);
   }
 
   reset(): void {
     for (const signal of this.writableSignals.values()) {
       signal.set(null);
     }
+    this._page.set(0);
+    this._resetCounter.update((n) => n + 1);
   }
+
+  // ─── Paginação ───────────────────────────────────────────
+
+  setPage(page: number): void {
+    this._page.set(Math.max(0, page));
+  }
+
+  setSize(size: number): void {
+    this._size.set(size);
+    this._page.set(0);
+  }
+
+  nextPage(): void {
+    this._page.update((p) => p + 1);
+  }
+
+  previousPage(): void {
+    this._page.update((p) => Math.max(0, p - 1));
+  }
+
+  // ─── Helpers ─────────────────────────────────────────────
 
   private buildQuery(keys: FilterKey[]): string {
     return keys

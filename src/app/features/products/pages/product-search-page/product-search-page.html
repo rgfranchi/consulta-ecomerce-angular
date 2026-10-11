@@ -33,4 +33,13 @@
   </div>
 
   <app-product-offer-list />
+
+  @if (total() > 0) {
+    <app-pagination-controls
+      [page]="page()"
+      [size]="size()"
+      [total]="total()"
+      (pageChange)="onPageChange($event)"
+    />
+  }
 </div>

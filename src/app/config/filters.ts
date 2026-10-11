@@ -59,6 +59,7 @@ export const FILTERS_CONFIG = {
     senior: IconCircleDot,
     medios: IconCircle,
     grandes: IconCircleDot,
+    mini: IconCircle,
   } as const satisfies Record<string, TablerIcon>,
 
   images: {

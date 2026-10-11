@@ -1,11 +1,11 @@
-import { Component, computed, inject, signal, Signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, Signal, untracked } from '@angular/core';
 import { FilterApi } from '@features/products/services/filter-api';
 import { FilterState } from '@features/products/services/filter-state';
 import { FilterConfigService } from '@features/products/services/filter-config';
 import { FilterKey } from '@features/products/models/filter-key';
 import { FilterOption } from '@features/products/models/filter-option';
 import { FilterOptionButton } from '@features/products/components/filter-option-button/filter-option-button';
-import { firstValueFrom, Subscription } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 
 /**
  * Painel de filtros em cascata.
@@ -48,6 +48,18 @@ export class FilterPanel {
   // Ciclo de vida
   // ============================================================
 
+  constructor() {
+    effect(() => {
+      const counter = this.filterState.resetCounter();
+      if (counter === 0) return;
+
+      untracked(() => {
+        this.options.set(new Map());
+        void this.loadLevel('brand', '');
+      });
+    });
+  }
+
   ngOnInit(): void {
     // Carrega o primeiro nível (brand)
     void this.loadLevel('brand', '');
@@ -60,32 +72,33 @@ export class FilterPanel {
    * @param query  Query string aplicada até este nível (exclusive).
    */
   private async loadLevel(key: FilterKey, query: string): Promise<void> {
-    // Cancela requisição anterior, se houver
-    this.pendingRequest?.unsubscribe();
-
     this.setLoading(key, true);
 
     return new Promise((resolve) => {
-      this.pendingRequest = this.filterApi.getOptions(key, query).subscribe({
-        next: (options) => {
-          this.setOptions(key, options);
+      this.pendingRequest = this.filterApi
+        .getOptions(key, query)
+        .pipe(
+          finalize(() => {
+            this.setLoading(key, false);
+            resolve();
+          }),
+        )
+        .subscribe({
+          next: (options) => {
+            this.setOptions(key, options);
 
-          if (options.length === 0) {
-            const next = this.nextKey(key);
-            if (next) {
-              void this.loadLevel(next, query);
+            if (options.length === 0) {
+              const next = this.nextKey(key);
+              if (next) {
+                void this.loadLevel(next, query);
+              }
             }
-          }
-        },
-        error: (err) => {
-          console.error(`[FilterPanel] erro ao carregar ${key}:`, err);
-          this.setOptions(key, []);
-        },
-        complete: () => {
-          this.setLoading(key, false);
-          resolve();
-        },
-      });
+          },
+          error: (err) => {
+            console.error(`[FilterPanel] erro ao carregar ${key}:`, err);
+            this.setOptions(key, []);
+          },
+        });
     });
   }
 
@@ -94,6 +107,9 @@ export class FilterPanel {
    * PRÓXIMO nível. Os níveis seguintes são limpos pelo FilterState.
    */
   onOptionSelected(key: FilterKey, option: FilterOption): void {
+    // Cancela requisição pendente do CLIQUE ANTERIOR (race condition do usuário)
+    this.pendingRequest?.unsubscribe();
+
     const current = this.filterState.selectSignal(key)();
     const nextValue = current === option.id ? null : option.id;
 
@@ -152,7 +168,6 @@ export class FilterPanel {
 
   /** Marca/desmarca um nível como carregando. */
   private setLoading(key: FilterKey, value: boolean): void {
-    console.log('[FilterPanel] setLoading', key, value);
     this.loading.update((set) => {
       const next = new Set(set);
       if (value) next.add(key);

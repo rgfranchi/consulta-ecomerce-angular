@@ -30,10 +30,10 @@ export class FilterApi {
 
     return this.api.get<Record<string, string>[]>(path).pipe(
       map((rows) =>
-        rows.map((row, index) => ({
+        rows.map((row) => ({
           id: row[key],
           label: row[key],
-          enabled: index !== 0,
+          enabled: true,
         })),
       ),
     );

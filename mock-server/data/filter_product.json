@@ -16,6 +16,13 @@
   {
     "brand": "premier",
     "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "mini",
+    "weight": "1kg"
+  },
+  {
+    "brand": "premier",
+    "category": "racao-seca",
     "phase": "adulto",
     "granularity": "medios",
     "weight": "15kg"
@@ -23,9 +30,30 @@
   {
     "brand": "premier",
     "category": "racao-seca",
-    "phase": "senior",
+    "phase": "adulto",
     "granularity": "grandes",
+    "weight": "20kg"
+  },
+  {
+    "brand": "premier",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "7.5kg"
+  },
+  {
+    "brand": "premier",
+    "category": "racao-seca",
+    "phase": "senior",
+    "granularity": "medios",
     "weight": "15kg"
+  },
+  {
+    "brand": "premier",
+    "category": "racao-umida",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "1kg"
   },
   {
     "brand": "premier",
@@ -35,9 +63,38 @@
     "weight": "0.5kg"
   },
   {
+    "brand": "premier",
+    "category": "petiscos",
+    "phase": null,
+    "granularity": null,
+    "weight": "0.2kg"
+  },
+
+  {
     "brand": "royal-canin",
     "category": "racao-seca",
     "phase": "filhote",
+    "granularity": "pequenos",
+    "weight": "2.5kg"
+  },
+  {
+    "brand": "royal-canin",
+    "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "pequenos",
+    "weight": "7.5kg"
+  },
+  {
+    "brand": "royal-canin",
+    "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "mini",
+    "weight": "1kg"
+  },
+  {
+    "brand": "royal-canin",
+    "category": "racao-seca",
+    "phase": "adulto",
     "granularity": "pequenos",
     "weight": "2.5kg"
   },
@@ -51,6 +108,27 @@
   {
     "brand": "royal-canin",
     "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "medios",
+    "weight": "15kg"
+  },
+  {
+    "brand": "royal-canin",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "grandes",
+    "weight": "15kg"
+  },
+  {
+    "brand": "royal-canin",
+    "category": "racao-seca",
+    "phase": "senior",
+    "granularity": "pequenos",
+    "weight": "2.5kg"
+  },
+  {
+    "brand": "royal-canin",
+    "category": "racao-seca",
     "phase": "senior",
     "granularity": "medios",
     "weight": "15kg"
@@ -70,6 +148,28 @@
     "weight": "1kg"
   },
   {
+    "brand": "royal-canin",
+    "category": "petiscos",
+    "phase": null,
+    "granularity": null,
+    "weight": "0.2kg"
+  },
+
+  {
+    "brand": "golden",
+    "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "pequenos",
+    "weight": "2.5kg"
+  },
+  {
+    "brand": "golden",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "7.5kg"
+  },
+  {
     "brand": "golden",
     "category": "racao-seca",
     "phase": "adulto",
@@ -84,10 +184,111 @@
     "weight": "15kg"
   },
   {
+    "brand": "golden",
+    "category": "racao-seca",
+    "phase": "senior",
+    "granularity": "medios",
+    "weight": "15kg"
+  },
+  {
+    "brand": "golden",
+    "category": "petiscos",
+    "phase": null,
+    "granularity": null,
+    "weight": "0.5kg"
+  },
+
+  {
+    "brand": "whiskas",
+    "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "pequenos",
+    "weight": "1kg"
+  },
+  {
     "brand": "whiskas",
     "category": "racao-seca",
     "phase": "adulto",
     "granularity": "pequenos",
     "weight": "1kg"
+  },
+  {
+    "brand": "whiskas",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "3kg"
+  },
+  {
+    "brand": "whiskas",
+    "category": "racao-seca",
+    "phase": "senior",
+    "granularity": "pequenos",
+    "weight": "1kg"
+  },
+  {
+    "brand": "whiskas",
+    "category": "racao-umida",
+    "phase": "adulto",
+    "granularity": "pequenos",
+    "weight": "1kg"
+  },
+  {
+    "brand": "whiskas",
+    "category": "petiscos",
+    "phase": null,
+    "granularity": null,
+    "weight": "0.1kg"
+  },
+
+  {
+    "brand": "pedigree",
+    "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "pequenos",
+    "weight": "2.5kg"
+  },
+  {
+    "brand": "pedigree",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "medios",
+    "weight": "10kg"
+  },
+  {
+    "brand": "pedigree",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "grandes",
+    "weight": "15kg"
+  },
+  {
+    "brand": "pedigree",
+    "category": "petiscos",
+    "phase": null,
+    "granularity": null,
+    "weight": "0.1kg"
+  },
+
+  {
+    "brand": "formula-natural",
+    "category": "racao-seca",
+    "phase": "filhote",
+    "granularity": "pequenos",
+    "weight": "2.5kg"
+  },
+  {
+    "brand": "formula-natural",
+    "category": "racao-seca",
+    "phase": "adulto",
+    "granularity": "medios",
+    "weight": "10kg"
+  },
+  {
+    "brand": "formula-natural",
+    "category": "racao-seca",
+    "phase": "senior",
+    "granularity": "medios",
+    "weight": "10kg"
   }
 ]

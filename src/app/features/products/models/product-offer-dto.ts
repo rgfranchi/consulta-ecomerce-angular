@@ -14,6 +14,9 @@ export interface ProductOfferDto {
   name: string;
   link: string;
   price: string;
+  price_per_unit: string;
+  package_size: string;
+  package_unit: string;
   image_url: string | null;
   word_search: string | null;
   dimension_value: string | null;
