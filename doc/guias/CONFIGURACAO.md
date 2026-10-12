@@ -1,5 +1,5 @@
+[INDEX](../INDEX.md)
 
-[INDEX](index.md)
 # Configuração Inicial do Projeto `my-angular-app`
 
 ## Passo 1: Criar o Projeto

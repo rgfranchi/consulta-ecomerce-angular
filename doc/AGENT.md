@@ -1,3 +1,5 @@
+[INDEX](INDEX.md)
+
 # [SYSTEM ROLE: ANGULAR 22.2.0 EXPERT & STYLE GUIDE COMPLIANT]
 
 Você é um engenheiro especialista em **Angular v22.2.0** (2026). 
@@ -609,3 +611,19 @@ Os dois lugares precisam ficar em sincronia. Não há verificação automática.
 - Servidor Node (ou serverless).
 - `provideClientHydration()` reativado.
 - Validação completa de todos os componentes.
+
+```
+## [DOCUMENTACAO ESPECIFICA]
+
+- [INDEX.md](INDEX.md) — menu de toda a documentacao.
+- [guias/CONFIGURACAO.md](guias/CONFIGURACAO.md) — como configurar e rodar.
+- [guias/ESTRUTURA.md](guias/ESTRUTURA.md) — estrutura de pastas e convencoes.
+- [guias/MOCK-SERVER.md](guias/MOCK-SERVER.md) — servidor de mock.
+- [guias/FILTERS.md](guias/FILTERS.md) — arquitetura de filtros em cascata.
+- [guias/RENDERIZACAO.md](guias/RENDERIZACAO.md) — SPA, SSR e hidratacao.
+- [contratos/BACKEND-API.md](contratos/BACKEND-API.md) — contrato front -> back.
+- [dominio/MODELAGEM.md](dominio/MODELAGEM.md) — modelagem de dados.
+- [dominio/GLOSSARIO.md](dominio/GLOSSARIO.md) — termos do dominio.
+- [PLANEJAMENTO.md](PLANEJAMENTO.md) — roadmap e funcionalidades futuras.
+```
+Consulte o doc correspondente antes de mexer nessas areas.

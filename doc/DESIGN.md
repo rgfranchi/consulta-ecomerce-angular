@@ -1,3 +1,5 @@
+[INDEX](INDEX.md)
+
 # DESIGN.md — PetPrice (placeholder)
 
 > Documento de Design System do projeto. Define identidade visual, tokens e regras

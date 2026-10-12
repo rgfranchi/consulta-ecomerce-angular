@@ -1,3 +1,5 @@
+[INDEX](../INDEX.md)
+
 # MOCK-SERVER.md — Servidor de Mock da API
 
 > Documento de referência do mock server do projeto **consulta-ecomerce**.

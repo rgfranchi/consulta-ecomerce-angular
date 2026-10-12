@@ -1,59 +1,113 @@
-# ConsultaEcomerce
+# Consulta E-commerce
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+> Agregador de preços de ração para pets. Busca ofertas em múltiplos
+> e-commerces (Shopee, Mercado Livre, Amazon, etc.), permitindo ao
+> usuário comparar preços por unidade (R$/kg) e escolher o melhor.
 
-## Development server
+---
 
-To start a local development server, run:
+## O que é
 
-```bash
-ng serve
-```
+Um site de **busca de melhores preços** de ração para cachorro
+(futuramente gato, peixe, etc). O usuário:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Filtra por marca, categoria, fase, granularidade e peso.
+2. Vê a lista de ofertas ordenadas pelo **menor preço por kg**.
+3. Clica em uma oferta e vai direto para o e-commerce.
 
-## Code scaffolding
+**Futuro:** cadastro de "lembre-me" para recompra.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Stack
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Camada | Tecnologia |
+|---|---|
+| Front | Angular v22.2.0 + Signals |
+| Estilo | Tailwind CSS v4 |
+| Icones | Tabler Icons |
+| Mock server | Node.js + Express |
+| Linguagem | TypeScript |
+| Node | v24.21.0 |
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Como rodar
 
-To build the project run:
+### Pre-requisitos
 
-```bash
-ng build
-```
+- Node.js v24+
+- npm ou yarn
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Instalacao
 
-## Running unit tests
+    npm install
+    cd mock-server && npm install && cd ..
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Ambiente de desenvolvimento
 
-```bash
-ng test
-```
+**Terminal 1 - mock server:**
 
-## Running end-to-end tests
+    cd mock-server
+    npm run dev
 
-For end-to-end (e2e) testing, run:
+**Terminal 2 - front Angular:**
 
-```bash
-ng e2e
-```
+    npm start
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Abra http://localhost:4200.
 
-## Additional Resources
+### Outros ambientes
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    npm run start:real   # API real de desenvolvimento
+    npm run build:prod   # build de producao
+
+---
+
+## Estrutura do projeto
+
+    consulta-ecomerce/
+    ├── src/                    <- codigo Angular
+    │   └── app/
+    │       ├── config/         <- configuracoes (filtros, icones, i18n)
+    │       ├── core/           <- singletons, modelos globais
+    │       ├── shared/         <- componentes/pipes reutilizaveis
+    │       └── features/       <- features (home, products, ...)
+    ├── mock-server/            <- servidor Node com dados fake
+    ├── doc/                    <- documentacao (comece pelo INDEX.md)
+    ├── public/                 <- assets estaticos (imagens, etc)
+    └── ...
+
+---
+
+## Documentacao
+
+**Comece por:** [doc/INDEX.md](doc/INDEX.md)
+
+Documentos principais:
+
+| Documento | O que e |
+|---|---|
+| [doc/AGENT.md](doc/AGENT.md) | Regras de codigo (para IA) |
+| [doc/DESIGN.md](doc/DESIGN.md)  | Design system |
+| [doc/INDEX.md](doc/INDEX.md)  | Menu completo |
+
+---
+
+## Estado do projeto
+
+**v1 em desenvolvimento.** Funcionalidades implementadas:
+
+- Busca com filtros em cascata
+- Lista de ofertas com preco por unidade
+- Paginacao
+- Layout responsivo (Tailwind)
+- Mock server para desenvolvimento
+
+**Proximos passos:** veja doc/PLANEJAMENTO.md
+
+---
+
+## Licenca
+
+[TBD]
