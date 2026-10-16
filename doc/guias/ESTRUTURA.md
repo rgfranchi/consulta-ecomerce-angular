@@ -18,19 +18,13 @@
 
 ## 2. config/ — configuracoes
 
-**Regra:** config/ contem **apenas dados** (JSONs + tipos).
+**Regra:** config/ contém apenas **dados de configuração**.
 
     config/
     ├── i18n/
     │   └── humanize-pt-br.json      <- dicionario de textos
+    │   └── filters.ts               <- filtros (sequência, icones, imagens.)
     └── (por feature)
-
-**Configuracoes especificas de uma feature** moram dentro da feature:
-
-    features/products/config/
-    ├── filters.json                  <- definicao dos niveis de filtro
-    └── filter-icons.json             <- icones por valor
-
 ---
 
 ## 3. core/ — infraestrutura global

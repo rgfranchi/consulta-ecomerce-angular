@@ -126,7 +126,7 @@ Cada item é um objeto com **apenas o campo `field`**.
 
 ```bash
 # Marcas disponíveis (sem filtros)
-GET /api/v0/filter_product?field=brand
+GET /api/v0/git branch -M main?field=brand
 → [ { "brand": "premier" }, { "brand": "royal-canin" }, ... ]
 
 # Categorias disponíveis para Premier

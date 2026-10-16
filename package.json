@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start:dev:mock": "ng serve",
-    "build": "ng build",
     "start:hml": "ng serve --configuration=hml",
+    "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:consulta-ecomerce": "node dist/consulta-ecomerce/server/server.mjs"

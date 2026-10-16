@@ -8,6 +8,8 @@
   <a routerLink="/products" routerLinkActive="active">Products</a>
 </nav> -->
 
-<main class="app-content">
+<main class="app-content" [class.pb-10]="shouldShow()">
   <router-outlet />
 </main>
+
+<app-cookie-banner />

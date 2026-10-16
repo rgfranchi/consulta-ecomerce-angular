@@ -613,6 +613,35 @@ Os dois lugares precisam ficar em sincronia. Não há verificação automática.
 - Validação completa de todos os componentes.
 
 ```
+
+## [FOUC — EVITANDO FLASH EM COMPONENTES INICIAIS]
+
+Para componentes que aparecem **antes** do Angular bootar (banners, toasts, alertas):
+
+1. Envolva o conteúdo em `@if (deveMostrar())` — controla **se** renderiza.
+2. Use `[attr.hidden]="ready() ? null : ''"` — controla **quando** fica visível.
+3. `ready` é um `signal(false)` que vira `true` no `afterNextRender`.
+
+**Por quê:**
+- `deveMostrar` responde "devo mostrar?"
+- `ready` responde "posso mostrar?" (Angular terminou o primeiro render)
+- Sem `ready`, o `<div>` é criado **visível** → FOUC.
+
+**Exemplo:**
+
+```ts
+readonly ready = signal(false);
+constructor() {
+  afterNextRender(() => this.ready.set(true));
+}
+```
+
+```html
+@if (shouldShow()) {
+  <div [attr.hidden]="ready() ? null : ''">...</div>
+}
+```
+
 ## [DOCUMENTACAO ESPECIFICA]
 
 - [INDEX.md](INDEX.md) — menu de toda a documentacao.
