@@ -33,4 +33,8 @@ export class ProductSearchPage {
   onPageChange(page: number): void {
     this.filterState.setPage(page);
   }
+  ngOnDestroy(): void {
+    // Limpa os filtros ao sair da página
+    this.filterState.reset();
+  }
 }

@@ -7,6 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CookieConsent } from '@shared/service/cookie-consent';
 
 /**
@@ -20,6 +21,7 @@ import { CookieConsent } from '@shared/service/cookie-consent';
 @Component({
   selector: 'app-cookie-banner',
   templateUrl: './cookie-banner.html',
+  imports: [RouterLink],
 })
 export class CookieBanner {
   private readonly consent = inject(CookieConsent);

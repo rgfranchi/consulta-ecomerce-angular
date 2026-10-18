@@ -6,6 +6,7 @@ import {
   FilterImageKey,
   FilterKey,
 } from '@features/products/models/filter-key';
+import { normalizeKey } from '@shared/utils/normalize-key';
 import { type TablerIcon } from '@tabler/icons-angular';
 
 /**
@@ -53,11 +54,13 @@ export class FilterConfigService {
    * O cast interno é seguro: o `?? default` cobre valores desconhecidos.
    */
   getIcon(value: string): TablerIcon {
-    return this.icons[value as FilterIconKey] ?? this.icons.default;
+    const key = normalizeKey(value);
+    return this.icons[key as FilterIconKey] ?? this.icons.default;
   }
 
   /** URL da imagem para um valor. Fallback: `images.default`. */
   getImage(value: string): string {
-    return this.images[value as FilterImageKey] ?? this.images.default;
+    const key = normalizeKey(value);
+    return this.images[key as FilterImageKey] ?? this.images.default;
   }
 }

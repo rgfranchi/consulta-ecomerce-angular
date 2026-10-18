@@ -6,13 +6,15 @@
   [attr.aria-pressed]="selected()"
   [attr.aria-label]="option().label | humanize"
   (click)="onClick()"
+  [title]="option().label | humanize"
 >
   @switch (definition().type) {
     @case ('image') {
       <img
-        class="w-6 h-6 object-contain shrink-0"
+        class="w-16 h-16 object-contain rounded-lg"
         [src]="imagePath()"
         [alt]="option().label | humanize"
+        [title]="option().label | humanize"
         loading="lazy"
       />
     }
