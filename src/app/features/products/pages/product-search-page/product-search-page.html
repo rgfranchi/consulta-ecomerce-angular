@@ -32,14 +32,24 @@
     }
   </div>
 
-  <app-product-offer-list />
-
-  @if (total() > 0) {
-    <app-pagination-controls
-      [page]="page()"
-      [size]="size()"
-      [total]="total()"
-      (pageChange)="onPageChange($event)"
-    />
+  @if (!hasFilters()) {
+    <!-- Tela vazia pedindo para filtrar -->
+    <div class="flex flex-col items-center justify-center py-20 text-center">
+      <div class="text-6xl mb-4">🐶</div>
+      <h2 class="text-xl font-semibold text-neutral-900 mb-2">Qual ração você procura?</h2>
+      <p class="text-neutral-500 max-w-md">
+        Use os filtros acima para encontrar as melhores ofertas.
+      </p>
+    </div>
+  } @else {
+    <app-product-offer-list />
+    @if (total() > 0) {
+      <app-pagination-controls
+        [page]="page()"
+        [size]="size()"
+        [total]="total()"
+        (pageChange)="onPageChange($event)"
+      />
+    }
   }
 </div>

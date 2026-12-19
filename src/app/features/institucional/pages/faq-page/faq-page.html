@@ -1,0 +1,72 @@
+<article class="mx-auto max-w-3xl px-4 py-8">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-neutral-900">Perguntas Frequentes (FAQ)</h1>
+    <p class="mt-2 text-sm text-neutral-500">
+      Entenda as variações de preço e como o Fareja Precinho funciona.
+    </p>
+  </header>
+
+  <div class="space-y-8">
+    @for (item of items; track item.question) {
+      <section>
+        <h2 class="text-lg font-semibold text-neutral-900">{{ item.question }}</h2>
+
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+          {{ item.answer }}
+        </p>
+
+        @if (item.bullets) {
+          <ul class="mt-3 list-disc space-y-1 pl-6 text-sm text-neutral-700">
+            @for (b of item.bullets; track b) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+        }
+
+        @if (item.example) {
+          <div class="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 p-4">
+            <ul class="space-y-1 text-sm text-neutral-700">
+              @for (e of item.example; track e) {
+                <li>{{ e }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (item.contactEmail) {
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+            <a
+              [href]="'mailto:' + item.contactEmail"
+              class="font-medium text-primary hover:underline"
+            >
+              {{ item.contactEmail }}
+            </a>
+          </p>
+        }
+
+        @if (item.footnote) {
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600">
+            {{ item.footnote }}
+          </p>
+        }
+
+        @if (item.footnoteLink) {
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600">
+            <a
+              [routerLink]="item.footnoteLink.path"
+              class="font-medium text-primary hover:underline"
+            >
+              {{ item.footnoteLink.label }}
+            </a>
+          </p>
+        }
+      </section>
+    }
+  </div>
+
+  <footer class="mt-12 border-t border-neutral-200 pt-6">
+    <a routerLink="/" class="text-sm font-medium text-primary hover:underline">
+      ← Voltar para a página inicial
+    </a>
+  </footer>
+</article>

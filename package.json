@@ -8,7 +8,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:consulta-ecomerce": "node dist/consulta-ecomerce/server/server.mjs"
+    "serve:ssr:consulta-ecomerce": "node dist/consulta-ecomerce/server/server.mjs",
+    "build:prod": "rm -rf dist && ng cache clean && ng build --configuration production",
+    "deploy:prod": "ssh root@187.127.11.135 'rm -rf /opt/achadinhos/angular-dist/*' && scp -r dist/consulta-ecomerce/browser/* root@187.127.11.135:/opt/achadinhos/angular-dist/"
   },
   "private": true,
   "packageManager": "npm@12.1.0",

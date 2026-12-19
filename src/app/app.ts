@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { CookieBanner } from '@shared/components/cookie-banner/cookie-banner';
 import { CookieConsent } from '@shared/service/cookie-consent';
 import { filter } from 'rxjs';
+import { AppFooter } from '@shared/components/app-footer/app-footer';
 
 /** Links do menu. Fonte única de verdade. */
 const NAV_ITEMS = [
@@ -12,7 +13,7 @@ const NAV_ITEMS = [
 ] as const;
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CookieBanner],
+  imports: [RouterOutlet, CookieBanner, AppFooter],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

@@ -31,6 +31,17 @@ export class ProductOfferApi {
   private readonly resource = httpResource<Page<ProductOffer>>(
     () => {
       const query = this.filterState.queryString();
+
+      const hasFilter =
+        query
+          .replace(/page=\d+&?/g, '')
+          .replace(/size=\d+&?/g, '')
+          .replace(/&$/, '').length > 0;
+
+      if (!hasFilter) {
+        return undefined; // Não faz a requisição
+      }
+
       const url = query ? `${this.api.url(this.path)}?${query}` : this.api.url(this.path);
       return url;
     },

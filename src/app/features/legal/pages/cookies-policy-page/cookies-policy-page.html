@@ -1,0 +1,127 @@
+<article class="mx-auto max-w-3xl px-4 py-8">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-neutral-900">Política de Cookies</h1>
+    <p class="mt-2 text-sm text-neutral-500">Última atualização: 16 de dezembro de 2026</p>
+  </header>
+
+  <div class="space-y-8 text-sm leading-relaxed text-neutral-700">
+    <!-- Intro -->
+    <section class="space-y-3">
+      <p>
+        Cookies são pequenos arquivos armazenados no seu navegador que ajudam os sites a funcionar e
+        a entender como são utilizados. Esta página explica quais cookies o Fareja Precinho utiliza
+        e como você pode controlá-los.
+      </p>
+    </section>
+
+    <!-- Quais cookies utilizamos -->
+    <section>
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Quais cookies utilizamos</h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200">
+              <th class="py-2 pr-4 font-semibold text-neutral-900">Categoria</th>
+              <th class="py-2 pr-4 font-semibold text-neutral-900">Para que servem</th>
+              <th class="py-2 font-semibold text-neutral-900">Precisa de consentimento?</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of categories; track c.category) {
+              <tr class="border-b border-neutral-100 align-top">
+                <td class="py-3 pr-4 font-medium text-neutral-900">{{ c.category }}</td>
+                <td class="py-3 pr-4">{{ c.purpose }}</td>
+                <td class="py-3">{{ c.consent }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <p>
+          Não utilizamos cookies de rastreamento ou publicidade própria e não comercializamos dados
+          de navegação.
+        </p>
+        <p>
+          Por esse motivo, o Fareja Precinho não exibe um banner de consentimento de cookies,
+          considerando a utilização exclusiva de tecnologias essenciais e métricas anônimas.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cookies de terceiros -->
+    <section>
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">
+        Cookies de terceiros (marketplaces e afiliados)
+      </h2>
+      <div class="space-y-3">
+        <p>
+          Ao clicar em uma oferta, você será direcionado ao marketplace parceiro (Mercado Livre,
+          Amazon ou Shopee) através de um link de afiliado.
+        </p>
+        <p>
+          Ao acessar essas plataformas, elas poderão armazenar cookies próprios para identificar que
+          a visita veio do Fareja Precinho e registrar uma eventual comissão pela indicação, sem
+          nenhum custo adicional para você.
+        </p>
+        <p>
+          Esses cookies são controlados pelos próprios marketplaces e estão sujeitos às suas
+          respectivas políticas de privacidade.
+        </p>
+        <p>
+          Saiba mais em
+          <a
+            routerLink="/legal/divulgacao-de-afiliados"
+            class="font-medium text-primary hover:underline"
+          >
+            Divulgação de Afiliados </a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <!-- Como controlar os cookies -->
+    <section>
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Como controlar os cookies</h2>
+      <p>
+        Você pode bloquear ou excluir cookies a qualquer momento pelas configurações do seu
+        navegador.
+      </p>
+      <ul class="mt-3 list-disc space-y-1 pl-6">
+        <li>Google Chrome</li>
+        <li>Mozilla Firefox</li>
+        <li>Safari</li>
+        <li>Microsoft Edge</li>
+      </ul>
+      <p class="mt-3">
+        A desativação de cookies essenciais poderá comprometer algumas funcionalidades do site.
+      </p>
+    </section>
+
+    <!-- Dúvidas -->
+    <section>
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Dúvidas?</h2>
+      <p>
+        Para saber mais sobre como tratamos seus dados, consulte nossa
+        <a
+          routerLink="/legal/politica-de-privacidade"
+          class="font-medium text-primary hover:underline"
+        >
+          Política de Privacidade
+        </a>
+        ou fale com a gente pelo e-mail
+        <a href="mailto:farejaprecinho@gmail.com" class="font-medium text-primary hover:underline">
+          farejaprecinho@gmail.com </a
+        >.
+      </p>
+    </section>
+  </div>
+
+  <footer class="mt-12 border-t border-neutral-200 pt-6">
+    <a routerLink="/" class="text-sm font-medium text-primary hover:underline">
+      ← Voltar para a página inicial
+    </a>
+  </footer>
+</article>

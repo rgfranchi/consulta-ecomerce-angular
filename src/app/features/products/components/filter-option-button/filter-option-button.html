@@ -1,6 +1,6 @@
 <button
   type="button"
-  [class]="buttonClasses()"
+  [class]="buttonClasses() + ' ' + selectedClasses()"
   [disabled]="disabled() || !option().enabled"
   [attr.data-test-disabled]="disabled()"
   [attr.aria-pressed]="selected()"
@@ -10,13 +10,17 @@
 >
   @switch (definition().type) {
     @case ('image') {
-      <img
-        class="w-16 h-16 object-contain rounded-lg"
-        [src]="imagePath()"
-        [alt]="option().label | humanize"
-        [title]="option().label | humanize"
-        loading="lazy"
-      />
+      @if (showImage()) {
+        <img
+          class="w-16 h-16 object-contain rounded-lg"
+          [src]="imagePath()"
+          [alt]="imageName()"
+          [title]="imageName()"
+          (error)="onImageError()"
+        />
+      } @else {
+        <app-initials-avatar [text]="option().label" size="lg" />
+      }
     }
     @case ('icon') {
       <tabler-icon class="shrink-0" [icon]="iconComponent()" [size]="24" />

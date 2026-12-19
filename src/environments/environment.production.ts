@@ -4,5 +4,5 @@
  */
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://api.consulta-ecomerce.com', // ← ajustar URL real
+  apiBaseUrl: 'http://187.127.11.135', // ← ajustar URL real
 };
