@@ -28,7 +28,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
       'Mudança de vendedor. Uma mesma ração pode ser comercializada por diferentes vendedores dentro do marketplace, cada um com seu próprio preço.',
       'Promoções e cupons. Ofertas relâmpago, cupons exclusivos e descontos aplicados no carrinho podem alterar o valor final.',
       'Compras recorrentes. Algumas lojas oferecem preços especiais para quem assina a entrega programada de ração.',
-      'Frete e localização. O valor do frete pode variar de acordo com o seu CEP e influenciar o custo total da compra.',
+      'Frete e localização. O valor do frete pode variar de acordo com o seu CEP e influenciar no custo total da compra.',
       'Embalagens diferentes. Uma mesma ração pode estar disponível em diversos tamanhos. Confira sempre o peso da embalagem selecionada.',
       'Forma de pagamento. Algumas ofertas possuem descontos exclusivos para pagamentos via Pix ou cartões específicos.',
     ],
@@ -38,7 +38,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'O Fareja Precinho vende rações?',
     answer:
-      'Não. Somos um comparador de preços de rações para cães e gatos. Ao clicar em uma oferta, você será direcionado ao marketplace responsável pela venda.',
+      'Não. Somos um comparador de preços de rações para cães. Ao clicar em uma oferta, você será direcionado ao marketplace responsável pela venda.',
   },
   {
     question: 'Com que frequência os preços são atualizados?',
@@ -48,7 +48,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'Como o Fareja Precinho ganha dinheiro?',
     answer:
-      'Participamos de programas de afiliados do Mercado Livre, Amazon e Shopee. Quando você realiza uma compra pelos nossos links, podemos receber uma pequena comissão, sem nenhum custo adicional para você.',
+      'Participamos de programas de afiliados da Amazon e Shopee. Quando você realiza uma compra pelos nossos links, podemos receber uma pequena comissão, sem nenhum custo adicional para você.',
     footnoteLink: {
       label: 'Saiba mais em Divulgação de Afiliados',
       path: '/institucional/divulgacao-de-afiliados',

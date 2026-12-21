@@ -5,7 +5,7 @@ import { FilterKey } from '@features/products/models/filter-key';
 import { FilterOption } from '@features/products/models/filter-option';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs';
-
+import { normalizeKey } from '@shared/utils/normalize-key';
 /**
  * Acesso à API de filtros em cascata.
  * Cada nível é independente; a query string é montada a partir das
@@ -30,11 +30,15 @@ export class FilterApi {
 
     return this.api.get<Record<string, string>[]>(path).pipe(
       map((rows) =>
-        rows.map((row) => ({
-          id: row[key],
-          label: row[key],
-          enabled: true,
-        })),
+        rows.map((row) => {
+          const raw = row[key];
+          return {
+            id: raw, // chave canônica (para imagem/seleção)
+            alt: raw, // texto legível (acessibilidade)
+            title: raw, // tooltip (palavra buscada)
+            enabled: true,
+          };
+        }),
       ),
     );
   }

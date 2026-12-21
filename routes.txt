@@ -1,0 +1,7 @@
+/institucional/sobre
+/institucional/como-funciona
+/institucional/faq
+/institucional/divulgacao-de-afiliados
+/legal/termos-e-condicoes
+/legal/politica-de-privacidade
+/legal/politica-de-cookies

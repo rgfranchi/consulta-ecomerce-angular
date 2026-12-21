@@ -26,6 +26,3 @@ export type FilterDefinition = (typeof FILTERS_CONFIG.filters)[number];
 
 /** Chaves de ícones válidas. */
 export type FilterIconKey = keyof typeof FILTERS_CONFIG.icons;
-
-/** Chaves de imagens válidas. */
-export type FilterImageKey = keyof typeof FILTERS_CONFIG.images;

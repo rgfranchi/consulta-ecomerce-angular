@@ -1,10 +1,13 @@
 /**
  * Uma opção de filtro — ex: "Royal Canin", "Filhote", "Todas".
- * O `enabled` permite que o backend desabilite opções que não se aplicam
- * à seleção atual (cascata flexível).
+ * - `id`: chave canônica (usada para imagem, seleção, query).
+ * - `alt`: texto alternativo (acessibilidade) — nome legível.
+ * - `title`: tooltip — nome legível (ex: a palavra buscada).
+ * - `enabled`: permite o backend desabilitar opções fora da cascata.
  */
 export interface FilterOption {
   id: string;
-  label: string;
+  alt: string;
+  title: string;
   enabled: boolean;
 }

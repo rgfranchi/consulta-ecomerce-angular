@@ -19,10 +19,10 @@ export const INSTITUCIONAL_ROUTES: Routes = [
       ),
   },
   {
-    path: 'affiliate-disclosure-page',
+    path: 'divulgacao-de-afiliados',
     loadComponent: () =>
-      import('@features/institucional/pages/affiliate-disclosure-page/affiliate-disclosure-page').then(
-        (m) => m.AffiliateDisclosurePage,
+      import('@features/institucional/pages/divulgacao-de-afiliados-page/divulgacao-de-afiliados-page').then(
+        (m) => m.DivulgacaoDeAfiliadosPage,
       ),
   },
 ];

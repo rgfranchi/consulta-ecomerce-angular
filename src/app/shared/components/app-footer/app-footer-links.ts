@@ -1,7 +1,7 @@
 /** Links institucionais. Fonte única de verdade. */
 export const INSTITUTIONAL_LINKS = [
   { label: 'Sobre', path: '/institucional/sobre' },
-  { label: 'Divulgação de Afiliados', path: '/institucional/affiliate-disclosure-page' },
+  { label: 'Divulgação de Afiliados', path: '/institucional/divulgacao-de-afiliados' },
   { label: 'Dúvidas Frequentes', path: '/institucional/faq' },
   { label: 'Como funciona', path: '/institucional/como-funciona' },
   // { label: 'Contato', path: '/institucional/contato' },

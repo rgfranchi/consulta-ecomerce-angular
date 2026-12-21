@@ -15,10 +15,6 @@ export const routes: Routes = [
     loadChildren: () => import('@features/products/products.routes').then((m) => m.PRODUCTS_ROUTES),
   },
   {
-    path: '',
-    loadChildren: () => import('@features/legal/legal.routes').then((m) => m.LEGAL_ROUTES),
-  },
-  {
     path: 'institucional',
     loadChildren: () =>
       import('@features/institucional/institucional.routes').then((m) => m.INSTITUCIONAL_ROUTES),

@@ -48,8 +48,9 @@
           <h3 class="text-base font-semibold text-neutral-900 truncate">
             {{ offer.name }}
           </h3>
-          <p class="text-sm text-neutral-500 mt-0.5">
-            {{ offer.platform }} · {{ offer.sellerName }}
+          <p class="text-sm text-neutral-500 mt-0.5 inline-flex items-center gap-1">
+            <app-image-key [key]="offer.platform" group="platforms" /> {{ offer.platform }} ·
+            {{ offer.sellerName }}
           </p>
           <p class="text-xs text-neutral-400 mt-0.5">
             {{ offer.packageSize | number: '1.0-2' }} {{ offer.packageUnit }}

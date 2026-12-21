@@ -33,6 +33,10 @@
             "styles": ["src/tailwind.css", "src/styles.scss"],
             "server": "src/main.server.ts",
             "outputMode": "static",
+            "prerender": {
+              "routesFile": "routes.txt",
+              "discoverRoutes": false
+            },
             "security": {
               "allowedHosts": []
             }

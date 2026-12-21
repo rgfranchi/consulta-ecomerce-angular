@@ -4,9 +4,9 @@
   [disabled]="disabled() || !option().enabled"
   [attr.data-test-disabled]="disabled()"
   [attr.aria-pressed]="selected()"
-  [attr.aria-label]="option().label | humanize"
+  [attr.aria-label]="option().title | humanize"
   (click)="onClick()"
-  [title]="option().label | humanize"
+  [title]="option().title | humanize"
 >
   @switch (definition().type) {
     @case ('image') {
@@ -14,12 +14,12 @@
         <img
           class="w-16 h-16 object-contain rounded-lg"
           [src]="imagePath()"
-          [alt]="imageName()"
-          [title]="imageName()"
+          [alt]="option().alt"
+          [title]="option().title"
           (error)="onImageError()"
         />
       } @else {
-        <app-initials-avatar [text]="option().label" size="lg" />
+        <app-initials-avatar [text]="option().title" size="lg" />
       }
     }
     @case ('icon') {
@@ -32,7 +32,7 @@
 
   @if (showLabel()) {
     <span class="whitespace-nowrap">
-      {{ option().label | humanize }}
+      {{ option().title | humanize }}
     </span>
   }
 </button>

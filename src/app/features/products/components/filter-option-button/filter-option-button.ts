@@ -36,7 +36,7 @@ export class FilterOptionButton {
     this.imageFailed.set(true);
     console.warn('[img 404] arquivo não encontrado', {
       id: this.option().id,
-      label: this.option().label,
+      label: this.option().title,
       arquivo: this.imageName(),
       urlCompleta: this.imagePath(),
     });
